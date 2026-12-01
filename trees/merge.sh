@@ -8,8 +8,12 @@ do
 	for JOB in {1..100}
 	do
 		#echo /dcache/alice/jlomker/Jewel/vac/analysisResults/JetToyHIResultTimeClusJewel_${PT}_${JOB}.root >> hadd_${PT}_this.list		
-		echo /data/alice/jlomker/jetToyHI/JetToyHI/trees/jewelVacMinPt60/JetToyHIResultTimeClusJewel_${PT}_${JOB}_Histos.root >> hadd_${PT}_this.list		
-	done
+	 	#echo /data/alice/jlomker/jetToyHI/JetToyHI/trees/jewelVacMinPt60/JetToyHIResultTimeClusJewel_${PT}_${JOB}_Histos.root >> hadd_${PT}_this.list		
+                if test -f /dcache/alice/jlomker/Jewel/vac/analysisResults/histograms/JetToyHIResultTimeClusJewel_${PT}_${JOB}.root; then
+                  echo /dcache/alice/jlomker/Jewel/vac/analysisResults/histograms/JetToyHIResultTimeClusJewel_${PT}_${JOB}.root >> hadd_${PT}_this.list
+                fi
+	        #echo /dcache/alice/jlomker/Jewel/vac/analysisResults/histograms/JetToyHIResultTimeClusJewel_${PT}_${JOB}.root >> hadd_${PT}_this.list
+        done
 	mv hadd_${PT}_this.list mergeList/hadd_${PT}_this.list
 done
 
@@ -29,7 +33,7 @@ for PT in {20,30,40,50,60,70,80,90,110,135,165,200}
 do
         for JOB in {1..100}
         do
-                mv /data/alice/jlomker/jetToyHI/JetToyHI/trees/jewelVacMinPt60/JetToyHIResultTimeClusJewel_${PT}_${JOB}_Histos.root /dcache/alice/jlomker/Jewel/vac/analysisResults/histograms/JetToyHIResultTimeClusJewel_${PT}_${JOB}.root                                  
+               # mv /data/alice/jlomker/jetToyHI/JetToyHI/trees/jewelVacMinPt60/JetToyHIResultTimeClusJewel_${PT}_${JOB}_Histos.root /dcache/alice/jlomker/Jewel/vac/analysisResults/histograms/JetToyHIResultTimeClusJewel_${PT}_${JOB}.root                                  
         done
 done
 
